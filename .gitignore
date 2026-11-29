@@ -1,0 +1,9 @@
+# Ansible vault password: never commit
+.vault_pass
+# Ansible leftovers from failed plays
+*.retry
+# Raw host output stays local
+baseline/
+*.log
+# macOS clutter
+.DS_Store

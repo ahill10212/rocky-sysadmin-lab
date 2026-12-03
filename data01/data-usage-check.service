@@ -1,0 +1,8 @@
+[Unit]
+Description=Check /data disk usage
+RequiresMountsFor=/data
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/data-usage-check.sh
+

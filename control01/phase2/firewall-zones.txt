@@ -1,0 +1,33 @@
+internal
+  interfaces: enp0s9
+public
+  interfaces: enp0s8
+internal (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: enp0s9
+  sources: 
+  services: 
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 
+	rule family="ipv4" source address="192.168.56.0/24" service name="ssh" accept
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: enp0s8
+  sources: 
+  services: 
+  ports: 
+  protocols: 
+  forward: yes
+  masquerade: no
+  forward-ports: 
+  source-ports: 
+  icmp-blocks: 
+  rich rules: 

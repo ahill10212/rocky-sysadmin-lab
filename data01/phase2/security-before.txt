@@ -1,0 +1,7 @@
+data01 | CHANGED | rc=0 >>
+Last metadata expiration check: 0:17:52 ago on Fri 04 Dec 2026 09:08:53 AM EST.
+Updates Information Summary: available
+    13 Security notice(s)
+         1 Critical Security notice(s)
+         9 Important Security notice(s)
+         3 Moderate Security notice(s)

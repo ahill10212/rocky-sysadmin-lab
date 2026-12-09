@@ -18,3 +18,16 @@ Ansible shows the exit code as "rc" and marks the host FAILED if rc is not 0.
 
 Lesson: a typo on one check line ("command not found") still gave exit 0,
 because a broken check never set status. Read the output, not only the exit code.
+
+## log_triage.py
+Counts lines matching error|fail|denied|critical (case-insensitive) and shows
+the top 5 messages. Reads FILE, or stdin if no FILE is given.
+
+| exit | meaning |
+|------|---------|
+| 0 | no matching lines |
+| 1 | matching lines found |
+| 2 | input error (e.g. file not found) |
+
+Example: sudo journalctl -b --no-pager | ./scripts/log_triage.py
+A match is not an incident: VM boot noise (NUMA, ACPI _OSC) is expected.

@@ -1,0 +1,28 @@
+
+PLAY [Apply OS baseline] *******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [infra01]
+ok: [data01]
+ok: [web01]
+
+TASK [os_baseline : Ensure chrony is installed] ********************************
+ok: [data01]
+ok: [web01]
+ok: [infra01]
+
+TASK [os_baseline : Allow chrony to step the clock at any time] ****************
+ok: [data01]
+ok: [infra01]
+ok: [web01]
+
+TASK [os_baseline : Ensure chronyd is enabled and running] *********************
+ok: [web01]
+ok: [data01]
+ok: [infra01]
+
+PLAY RECAP *********************************************************************
+data01                     : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra01                    : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web01                      : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

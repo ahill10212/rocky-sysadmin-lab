@@ -2,40 +2,45 @@
 PLAY [Apply OS baseline] *******************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [infra01]
 ok: [data01]
 ok: [web01]
+ok: [infra01]
 
 TASK [os_baseline : Ensure chrony is installed] ********************************
 ok: [infra01]
-ok: [web01]
 ok: [data01]
+ok: [web01]
 
 TASK [os_baseline : Allow chrony to step the clock at any time] ****************
 ok: [web01]
-ok: [infra01]
 ok: [data01]
+ok: [infra01]
 
 TASK [os_baseline : Ensure chronyd is enabled and running] *********************
+ok: [data01]
 ok: [web01]
 ok: [infra01]
-ok: [data01]
 
 TASK [os_baseline : Install sshd hardening drop-in] ****************************
-ok: [data01]
 ok: [web01]
+ok: [data01]
 ok: [infra01]
 
 TASK [os_baseline : Remove old hand-made sshd drop-ins] ************************
 ok: [web01] => (item=00-hardening.conf)
 ok: [data01] => (item=00-hardening.conf)
 ok: [infra01] => (item=00-hardening.conf)
-ok: [data01] => (item=00-hardening.conf.bak)
 ok: [web01] => (item=00-hardening.conf.bak)
 ok: [infra01] => (item=00-hardening.conf.bak)
+ok: [data01] => (item=00-hardening.conf.bak)
+
+TASK [os_baseline : Ensure labops user exists with vaulted password] ***********
+ok: [web01]
+ok: [data01]
+ok: [infra01]
 
 PLAY RECAP *********************************************************************
-data01                     : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-infra01                    : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-web01                      : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+data01                     : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+infra01                    : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+web01                      : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

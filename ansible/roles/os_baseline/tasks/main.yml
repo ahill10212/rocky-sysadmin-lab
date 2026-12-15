@@ -36,3 +36,10 @@
     - 00-hardening.conf.bak
   notify: Reload sshd
 
+- name: Ensure labops user exists with vaulted password
+  ansible.builtin.user:
+    name: labops
+    password: "{{ vault_labops_password | password_hash('sha512','labopssalt2026') }}"
+    shell: /bin/bash
+  no_log: true
+

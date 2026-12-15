@@ -16,3 +16,23 @@
     name: chronyd
     state: started 
     enabled: true
+
+- name: Install sshd hardening drop-in
+  ansible.builtin.copy:
+    src: 50-lab-hardening.conf
+    dest: /etc/ssh/sshd_config.d/50-lab-hardening.conf
+    owner: root
+    group: root
+    mode: '0600'
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reload sshd
+
+- name: Remove old hand-made sshd drop-ins
+  ansible.builtin.file:
+    path: "/etc/ssh/sshd_config.d/{{ item }}"
+    state: absent 
+  loop: 
+    - 00-hardening.conf
+    - 00-hardening.conf.bak
+  notify: Reload sshd
+

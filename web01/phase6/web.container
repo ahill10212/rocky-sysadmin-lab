@@ -1,0 +1,13 @@
+[Unit]
+Description=Web app container (nginx)
+
+[Container]
+ContainerName=web
+Image=docker.io/library/nginx:alpine
+PublishPort=8080:80
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

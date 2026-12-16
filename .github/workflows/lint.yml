@@ -10,4 +10,4 @@ jobs:
       - run: shellcheck scripts/*.sh
       - run: yamllint ansible/
       - run: anisble-lint
-        working-directory ansible 
+        working-directory: ansible 

@@ -9,5 +9,6 @@ jobs:
       - run: pip install ansible-lint yamllint
       - run: shellcheck scripts/*.sh
       - run: yamllint ansible/
+      - run: echo dummy > ~/.vault_pass
       - run: ansible-lint
         working-directory: ansible

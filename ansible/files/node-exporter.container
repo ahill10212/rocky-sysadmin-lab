@@ -1,0 +1,17 @@
+[Unit]
+Description=Prometheus node_exporter
+
+[Container]
+ContainerName=node-exporter
+Image=quay.io/prometheus/node-exporter:latest
+Network=host
+PodmanArgs=--pid=host
+Volume=/:/host:ro,rslave
+Exec=--path.rootfs=/host
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+

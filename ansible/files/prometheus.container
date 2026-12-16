@@ -1,0 +1,14 @@
+[Unit]
+Description=Prometheus server
+
+[Container]
+ContainerName=prometheus
+Image=quay.io/prometheus/prometheus:latest
+Network=host
+Volume=/etc/prometheus:/etc/prometheus:ro,Z
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

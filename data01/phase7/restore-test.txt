@@ -1,0 +1,2 @@
+data01 | CHANGED | rc=0 >>
+b004406a6a1367c258f5a21d51cc8ab5a008da6d695287cf8a28fc326c42e970  /data/important.txt

@@ -1,0 +1,7 @@
+---
+- name: Apply OS baseline
+  hosts: rocky
+  become: true
+  roles:
+    - os_baseline
+

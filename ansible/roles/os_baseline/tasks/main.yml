@@ -1,0 +1,45 @@
+---
+- name: Ensure chrony is installed
+  ansible.builtin.dnf:
+    name: chrony 
+    state: present 
+
+- name: Allow chrony to step the clock at any time
+  ansible.builtin.lineinfile:
+    path: /etc/chrony.conf
+    regex: '^makestep'
+    line: 'makestep 1.0 -1'
+  notify: Restart chronyd
+
+- name: Ensure chronyd is enabled and running
+  ansible.builtin.service:
+    name: chronyd
+    state: started 
+    enabled: true
+
+- name: Install sshd hardening drop-in
+  ansible.builtin.copy:
+    src: 50-lab-hardening.conf
+    dest: /etc/ssh/sshd_config.d/50-lab-hardening.conf
+    owner: root
+    group: root
+    mode: '0600'
+    validate: /usr/sbin/sshd -t -f %s
+  notify: Reload sshd
+
+- name: Remove old hand-made sshd drop-ins
+  ansible.builtin.file:
+    path: "/etc/ssh/sshd_config.d/{{ item }}"
+    state: absent 
+  loop: 
+    - 00-hardening.conf
+    - 00-hardening.conf.bak
+  notify: Reload sshd
+
+- name: Ensure labops user exists with vaulted password
+  ansible.builtin.user:
+    name: labops
+    password: "{{ vault_labops_password | password_hash('sha512','labopssalt2026') }}"
+    shell: /bin/bash
+  no_log: true
+

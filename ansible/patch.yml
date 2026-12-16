@@ -1,5 +1,5 @@
 ---
-- name: Rolling security patch 
+- name: Rolling security patch
   hosts: rocky
   become: true
   serial: 1

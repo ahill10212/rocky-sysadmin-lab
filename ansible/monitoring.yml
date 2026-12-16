@@ -53,4 +53,3 @@
         name: prometheus
         state: restarted
         dameon_reload: true
-     

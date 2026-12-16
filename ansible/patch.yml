@@ -1,0 +1,26 @@
+---
+- name: Rolling security patch 
+  hosts: rocky
+  become: true
+  serial: 1
+  tasks:
+    - name: Install yum-utils (provides need-restarting)
+      ansible.builtin.dnf:
+        name: yum-utils
+        state: present
+
+    - name: Apply security updates
+      ansible.builtin.dnf:
+        name: "*"
+        security: true
+        state: latest
+
+    - name: Check if reboot needed
+      ansible.builtin.command: needs-restarting -r
+      register: reboot_check
+      changed_when: false
+      failed_when: reboot_check.rc > 1
+
+    - name: Reboot if needed
+      ansible.builtin.reboot:
+      when: reboot_check.rc == 1

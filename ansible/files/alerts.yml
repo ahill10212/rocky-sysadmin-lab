@@ -1,0 +1,10 @@
+groups:
+  - name: node
+    rules:
+      - alert: NodeDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.instance }} is not reporting"

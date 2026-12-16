@@ -1,0 +1,56 @@
+---
+- name: Node exporter on all rocky nodes
+  hosts: rocky
+  become: true
+  tasks:
+    - name: Install podman
+      ansible.builtin.dnf:
+        name: podman
+        state: present
+
+    - name: Install node-exporter Quadlet
+      ansible.builtin.copy:
+        src: files/node-exporter.container
+        dest: /etc/containers/systemd/node-exporter.container
+        mode: "0644"
+      notify: Restart node-exporter
+
+    - name: Start node-exporter
+      ansible.builtin.systemd:
+        name: node-exporter
+        state: started
+        daemon_reload: true
+    
+  handlers:
+    - name: Restart node-exporter
+      ansible.builtin.systemd:
+        name: node-exporter
+        state: restarted
+        daemon_reload: true
+
+- name: Prometheus on infra01
+  hosts: infra 
+  become: true
+  tasks:
+    - name: Prometheus config and alerts
+      ansible.builtin.copy:
+        src: "files/{{ item }}"
+        dest: /etc/prometheus
+        mode: '0644'
+      loop: [prometheus.yml, alerts.yml]
+      notify: Restart prometheus
+
+    - name: Prometheus Quadlet
+      ansible.builtin.copy:
+        src: files/prometheus.container
+        dest: /etc/containers/systemd/
+        mode: "0644"
+      notify: Restart prometheus
+
+  handlers:
+    - name: Restart prometheus
+      ansible.builtin.systemd:
+        name: prometheus
+        state: restarted
+        dameon_reload: true
+     

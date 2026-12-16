@@ -1,7 +1,7 @@
 name: lint
 on: [push, pull_request]
 
-jobs: 
+jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -9,5 +9,5 @@ jobs:
       - run: pip install ansible-lint yamllint
       - run: shellcheck scripts/*.sh
       - run: yamllint ansible/
-      - run: anisble-lint
-        working-directory: ansible 
+      - run: ansible-lint
+        working-directory: ansible

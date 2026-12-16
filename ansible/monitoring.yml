@@ -20,7 +20,7 @@
         name: node-exporter
         state: started
         daemon_reload: true
-    
+
   handlers:
     - name: Restart node-exporter
       ansible.builtin.systemd:
@@ -29,7 +29,7 @@
         daemon_reload: true
 
 - name: Prometheus on infra01
-  hosts: infra 
+  hosts: infra
   become: true
   tasks:
     - name: Prometheus config and alerts
@@ -53,4 +53,3 @@
         name: prometheus
         state: restarted
         dameon_reload: true
-     

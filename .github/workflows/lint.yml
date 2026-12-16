@@ -1,0 +1,14 @@
+name: lint
+on: [push, pull_request]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install ansible-lint yamllint
+      - run: shellcheck scripts/*.sh
+      - run: yamllint ansible/
+      - run: echo dummy > ~/.vault_pass
+      - run: ansible-lint
+        working-directory: ansible

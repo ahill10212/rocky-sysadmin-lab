@@ -1,8 +1,8 @@
 ---
 - name: Ensure chrony is installed
   ansible.builtin.dnf:
-    name: chrony 
-    state: present 
+    name: chrony
+    state: present
 
 - name: Allow chrony to step the clock at any time
   ansible.builtin.lineinfile:
@@ -14,7 +14,7 @@
 - name: Ensure chronyd is enabled and running
   ansible.builtin.service:
     name: chronyd
-    state: started 
+    state: started
     enabled: true
 
 - name: Install sshd hardening drop-in
@@ -30,8 +30,8 @@
 - name: Remove old hand-made sshd drop-ins
   ansible.builtin.file:
     path: "/etc/ssh/sshd_config.d/{{ item }}"
-    state: absent 
-  loop: 
+    state: absent
+  loop:
     - 00-hardening.conf
     - 00-hardening.conf.bak
   notify: Reload sshd
@@ -42,4 +42,3 @@
     password: "{{ vault_labops_password | password_hash('sha512','labopssalt2026') }}"
     shell: /bin/bash
   no_log: true
-

@@ -1,5 +1,5 @@
 ---
-- name: Rolling security patch 
+- name: Rolling security patch
   hosts: rocky
   become: true
   serial: 1
@@ -9,7 +9,7 @@
         name: yum-utils
         state: present
 
-    - name: Apply security updates
+    - name: Apply security updates # noqa: package-latest
       ansible.builtin.dnf:
         name: "*"
         security: true

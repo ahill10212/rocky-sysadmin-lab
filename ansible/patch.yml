@@ -9,7 +9,7 @@
         name: yum-utils
         state: present
 
-    - name: Apply security updates
+    - name: Apply security updates # noqa: package-latest
       ansible.builtin.dnf:
         name: "*"
         security: true

@@ -1,0 +1,4 @@
+rule family="ipv4" source address="192.168.56.14/32" port port="80" protocol="tcp" drop
+rule family="ipv4" source address="192.168.56.0/24" port port="80" protocol="tcp" accept
+rule family="ipv4" source address="192.168.56.0/24" service name="ssh" accept
+Enforcing

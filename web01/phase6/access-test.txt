@@ -1,0 +1,3 @@
+port 80 from control01: 200
+port 8080 from control01: 000
+port 80 from infra01: 000

@@ -1,0 +1,52 @@
+2026-12-17T17:49:34Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-17T17:49:34Z	INFO	[secret] Secret scanning is enabled
+2026-12-17T17:49:34Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-17T17:49:34Z	INFO	[secret] Please see https://trivy.dev/docs/v0.77/guide/scanner/secret#recommendation for faster secret detection
+2026-12-17T17:49:36Z	INFO	Detected OS	family="alpine" version="3.24.4"
+2026-12-17T17:49:36Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=72
+2026-12-17T17:49:36Z	INFO	Number of language-specific files	num=0
+2026-12-17T17:49:36Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌────────────────────────────────────────────────┬────────┬─────────────────┬─────────┐
+│                     Target                     │  Type  │ Vulnerabilities │ Secrets │
+├────────────────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ docker.io/library/nginx:alpine (alpine 3.24.4) │ alpine │        6        │    -    │
+└────────────────────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+docker.io/library/nginx:alpine (alpine 3.24.4)
+==============================================
+Total: 6 (HIGH: 6, CRITICAL: 0)
+
+┌───────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬───────────────────────────────────────────────────────────┐
+│    Library    │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                           Title                           │
+├───────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼───────────────────────────────────────────────────────────┤
+│ busybox       │ CVE-2026-140044 │ HIGH     │ fixed  │ 1.37.0-r31        │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in  │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                │
+├───────────────┼─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│ busybox-binsh │ CVE-2026-140044 │          │        │                   │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in  │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                │
+├───────────────┼─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│ ssl_client    │ CVE-2026-140044 │          │        │                   │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                 │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044               │
+│               ├─────────────────┤          │        │                   ├───────────────┼───────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38754  │          │        │                   │ 1.37.0-r33    │ busybox: Busybox: Denial of Service via heap overflow in  │
+│               │                 │          │        │                   │               │ ifsbreakup() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38754                │
+└───────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴───────────────────────────────────────────────────────────┘
